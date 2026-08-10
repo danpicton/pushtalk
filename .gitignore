@@ -5,6 +5,9 @@ build/
 dist/
 .venv/
 
-# local agent/editor state, not project config
-.claude/settings.local.json
-.claude/.cc-writes/
+# local agent/editor state, not project config. Ignore the whole directory
+# by default so a future settings.json (which can carry MCP server tokens)
+# can't be committed by accident. Use `.claude/*` rather than `.claude/` so
+# that anything deliberately shared can be un-ignored, e.g.:
+#   !.claude/settings.json
+.claude/*
