@@ -1,0 +1,21 @@
+# Install to ~/.config/systemd/user/sttd.service, then:
+#   systemctl --user daemon-reload
+#   systemctl --user enable sttd.service
+#
+# The service is started from sway config (see sway.conf) after the
+# session environment has been imported, so wtype can find the compositor.
+
+[Unit]
+Description=pushtalk push-to-talk STT daemon
+After=graphical-session.target pipewire.service
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/sttd --no-notify --state-cmd 'pkill -RTMIN+8 waybar'
+Restart=on-failure
+RestartSec=2
+# Keep the model warm but don't let a leak eat the machine
+MemoryMax=6G
+
+[Install]
+WantedBy=graphical-session.target

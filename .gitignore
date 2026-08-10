@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# local agent/editor state, not project config
+.claude/settings.local.json
+.claude/.cc-writes/
